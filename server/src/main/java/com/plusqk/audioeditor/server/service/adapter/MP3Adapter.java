@@ -1,0 +1,26 @@
+package com.plusqk.audioeditor.server.service.adapter;
+
+import com.plusqk.audioeditor.server.exception.ProcessingException;
+import org.springframework.stereotype.Component;
+import java.io.File;
+
+@Component
+public class MP3Adapter implements IAudioFormatAdapter {
+
+    private final FFmpegAdapter ffmpegAdapter;
+
+    public MP3Adapter(FFmpegAdapter ffmpegAdapter) {
+        this.ffmpegAdapter = ffmpegAdapter;
+    }
+
+    @Override
+    public File convert(File inputFile, String targetFormat) throws ProcessingException {
+        System.out.println("Використовується MP3Adapter → FFmpeg");
+        return ffmpegAdapter.convert(inputFile, "mp3");
+    }
+
+    @Override
+    public boolean supports(String format) {
+        return "mp3".equalsIgnoreCase(format);
+    }
+}
